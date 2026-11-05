@@ -1,6 +1,7 @@
 "use client";
 
 import { Underline } from "./strokes";
+import { Arrow } from "./svgs/arrow";
 import { ShaderWord } from "./shader-word";
 import {useRef} from "react";
 
@@ -91,7 +92,7 @@ export function Contact() {
             href={link.href}
             className="hover:text-(--accent) transition-colors"
           >
-            {link.label} ↗
+            {link.label} <Arrow />
           </a>
         ))}
       </nav>

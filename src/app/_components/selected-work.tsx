@@ -9,6 +9,7 @@ import { useRef } from "react";
 import { lora } from "@/fonts/lora";
 
 import { Underline } from "./strokes";
+import { Arrow } from "./svgs/arrow";
 import { projects, type Project } from "../_data/projects";
 import { leanOnHover } from "../_utils/leanOnHover";
 import { scrollFade } from "../_utils/scrollFade";
@@ -135,7 +136,7 @@ function Caption({ project, className }: { project: Project; className: string }
                 href={project.source}
                 className="mt-2.5 inline-block text-[11px] uppercase tracking-[0.25em] text-(--font)/50 transition-colors hover:text-(--accent)"
             >
-                {project.year} · src ↗
+                {project.year} · src <Arrow />
             </a>
         </div>
     );
