@@ -34,8 +34,15 @@ export function AllProjects() {
                 ScrollTrigger.batch(".reveal", {
                     start: "top 90%",
                     once: true,
-                    onEnter: (items) =>
-                        gsap.to(items, { opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out" }),
+                    onEnter: (items) => {
+                        // After a reload further down the page, or a fast scroll, everything above the screen
+                        // "enters" at once. Don't make the visible items wait for those in the stagger.
+                        const passed = items.filter((item) => item.getBoundingClientRect().bottom <= 0);
+                        const visible = items.filter((item) => !passed.includes(item));
+
+                        gsap.set(passed, { opacity: 1, y: 0 });
+                        gsap.to(visible, { opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out" });
+                    },
                 });
             });
         },
