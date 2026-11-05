@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 
 const Contours = dynamic(() => import("./contours").then((module) => module.Contours), { ssr: false });
 
-// Shader or still image is decided once, by the width the page first loaded at, and never changes on resize.
+// Shader or still image is decided once, by the width the page first loaded at, and never changes on resize
 let startedOnDesktop: boolean | undefined;
 const getStartedOnDesktop = () => (startedOnDesktop ??= matchMedia("(min-width: 1024px)").matches);
 const getServerSnapshot = () => null;
