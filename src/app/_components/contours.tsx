@@ -116,6 +116,8 @@ export function Contours({
         };
 
         const resize = () => {
+            // Leaving the page: the observer can fire with the canvas already detached, before the cleanup runs.
+            if (!canvas.clientWidth) return;
             renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
             renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
             renderer.getDrawingBufferSize(uniforms.uRes.value);

@@ -2,6 +2,7 @@
 
 import { Underline } from "./strokes";
 import { Arrow } from "./svgs/arrow";
+import { ExternalLink } from "./external-link";
 import { ShaderWord } from "./shader-word";
 import {useRef} from "react";
 
@@ -87,13 +88,13 @@ export function Contact() {
 
       <nav className="fade flex gap-x-6 gap-y-2 sm:gap-x-10 flex-wrap justify-center text-xs uppercase tracking-[0.3em]">
         {links.map((link) => (
-          <a
+          <ExternalLink
             key={link.href}
             href={link.href}
             className="hover:text-(--accent) transition-colors"
           >
             {link.label} <Arrow />
-          </a>
+          </ExternalLink>
         ))}
       </nav>
 

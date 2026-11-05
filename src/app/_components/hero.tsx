@@ -10,6 +10,7 @@ import {lora} from "@/fonts/lora";
 
 import {Circle} from "./strokes";
 import {ShaderWord} from "./shader-word";
+import {ArrowDown} from "./svgs/arrow";
 import {scrollFade} from "../_utils/scrollFade";
 import {fillLetters} from "../_utils/fillLetters";
 import {roomyMasks} from "../_utils/roomyMasks";
@@ -76,7 +77,7 @@ export function Hero() {
                 Portfolio
             </span>
             <span className="label absolute bottom-10 inset-x-0 text-center text-xs uppercase tracking-[0.3em]">
-                scroll ↓
+                scroll <ArrowDown />
             </span>
         </section>
     )

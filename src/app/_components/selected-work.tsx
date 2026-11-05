@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +8,8 @@ import { useRef } from "react";
 
 import { lora } from "@/fonts/lora";
 
+import { Cover, Title } from "./project-card";
+import { ExternalLink } from "./external-link";
 import { Underline } from "./strokes";
 import { Arrow } from "./svgs/arrow";
 import { projects, type Project } from "../_data/projects";
@@ -17,8 +19,6 @@ import { scrollFade } from "../_utils/scrollFade";
 gsap.registerPlugin(ScrollTrigger);
 
 const [featured, ...rest] = projects;
-
-const shadow = "shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)]";
 
 export function SelectedWork() {
     const containerRef = useRef<HTMLElement>(null);
@@ -68,6 +68,7 @@ export function SelectedWork() {
                     <p className="intro mt-[calc(4*var(--vh))] text-[max(1rem,calc(2.6*var(--vh)))] leading-[1.6] max-w-[15em]">
                         Interactive experiments and personal projects exploring real-time graphics, shaders and 3D.
                     </p>
+                    <ViewAll className="hidden lg:inline-block mt-[calc(4*var(--vh))]" />
                 </div>
 
                 <div className="w-full max-w-xl lg:flex-1 lg:max-w-[calc(85*var(--vh))] grid grid-cols-12 gap-x-[calc(2.4*var(--vh))] gap-y-10 lg:gap-y-[calc(3*var(--vh))]">
@@ -99,45 +100,39 @@ export function SelectedWork() {
                             <Caption project={project} className="mt-6 lg:mt-[calc(3*var(--vh))]" />
                         </div>
                     ))}
+
+                    <ViewAll className="col-span-12 justify-self-start lg:hidden" />
                 </div>
             </div>
         </section>
     );
 }
 
-function Cover({ project, sizes, className }: { project: Project; sizes: string; className: string }) {
+function ViewAll({ className }: { className: string }) {
     return (
-        <a href={project.href} className={`project lean relative block overflow-hidden ${shadow} ${className}`}>
-            <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                fill
-                sizes={sizes}
-                className="object-cover transition-[scale] duration-700 ease-out group-has-[.project:hover]:scale-[1.03]"
-            />
-        </a>
+        <Link
+            href="/projects"
+            className={`intro relative text-[max(1rem,calc(2.6*var(--vh)))] transition-colors duration-500 hover:text-(--accent) ${className}`}
+        >
+            View all
+            <Underline className="absolute -bottom-[0.25em] left-0 w-full" />
+        </Link>
     );
 }
 
 function Caption({ project, className }: { project: Project; className: string }) {
     return (
         <div className={className}>
-            <a
-                href={project.href}
-                className="project relative inline-block text-[clamp(20px,calc(2.8*var(--vh)),26px)] leading-[1.2] transition-colors duration-500 group-has-[.project:hover]:text-(--accent)"
-            >
-                {project.title}
-                <Underline className="absolute -bottom-[0.15em] left-0 w-full origin-left scale-x-0 transition-[scale] duration-700 group-has-[.project:hover]:scale-x-100" />
-            </a>
+            <Title project={project} className="text-[clamp(20px,calc(2.8*var(--vh)),26px)]" />
             <p className="mt-1.5 text-[17px] leading-[1.5] text-(--font)/85 max-w-[20em]">
                 {project.description}
             </p>
-            <a
+            <ExternalLink
                 href={project.source}
                 className="mt-2.5 inline-block text-[11px] uppercase tracking-[0.25em] text-(--font)/50 transition-colors hover:text-(--accent)"
             >
                 {project.year} · src <Arrow />
-            </a>
+            </ExternalLink>
         </div>
     );
 }
