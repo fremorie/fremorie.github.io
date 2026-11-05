@@ -64,6 +64,7 @@ export function Contact() {
 
   return (
     <section
+        id="contact"
         ref={containerRef}
       className="relative h-svh pb-[calc(9*var(--vh))] flex flex-col items-center justify-center gap-[calc(5*var(--vh))]"
     >
