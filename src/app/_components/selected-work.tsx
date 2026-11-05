@@ -10,8 +10,7 @@ import { lora } from "@/fonts/lora";
 
 import { Cover, Title } from "./project-card";
 import { ExternalLink } from "./external-link";
-import { Underline } from "./strokes";
-import { Arrow } from "./svgs/arrow";
+import { Arrow, ArrowRight } from "./svgs/arrow";
 import { projects, type Project } from "../_data/projects";
 import { leanOnHover } from "../_utils/leanOnHover";
 import { scrollFade } from "../_utils/scrollFade";
@@ -112,10 +111,9 @@ function ViewAll({ className }: { className: string }) {
     return (
         <Link
             href="/projects"
-            className={`intro relative text-[max(1rem,calc(2.6*var(--vh)))] transition-colors duration-500 hover:text-(--accent) ${className}`}
+            className={`intro text-xs uppercase tracking-[0.3em] transition-colors hover:text-(--accent) ${className}`}
         >
-            View all
-            <Underline className="absolute -bottom-[0.25em] left-0 w-full" />
+            View all projects <ArrowRight />
         </Link>
     );
 }
