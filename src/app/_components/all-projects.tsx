@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,8 +9,9 @@ import { useRef } from "react";
 import { lora } from "@/fonts/lora";
 
 import { shadow, Title } from "./project-card";
+import { BackLink } from "./back-link";
 import { ExternalLink } from "./external-link";
-import { Arrow, ArrowLeft } from "./svgs/arrow";
+import { Arrow } from "./svgs/arrow";
 import { allProjects, type ProjectRow } from "../_data/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -53,7 +53,7 @@ export function AllProjects() {
         <section ref={containerRef} className="invisible p-4 sm:p-6 lg:p-10">
             <div className="border-2 border-(--line) px-6 py-[calc(8*var(--vh))] lg:px-[calc(5*var(--vw))]">
                 <div className="mx-auto lg:max-w-[calc(90*var(--vw))]">
-                    <BackLink />
+                    <BackLink href="/">Daria Borisiak</BackLink>
 
                     <h1 className={`${lora.className} mt-[calc(5*var(--vh))] mb-[calc(8*var(--vh))] font-bold uppercase text-[min(14vw,calc(12*var(--vh)))] leading-[1.2]`}>
                         Projects
@@ -64,7 +64,7 @@ export function AllProjects() {
                     ))}
 
                     <div className="border-t border-(--line) pt-[calc(8*var(--vh))]">
-                        <BackLink />
+                        <BackLink href="/">Daria Borisiak</BackLink>
                     </div>
                 </div>
             </div>
@@ -145,12 +145,4 @@ function About({ text }: { text: string }) {
             </ExternalLink>
         );
     });
-}
-
-function BackLink() {
-    return (
-        <Link href="/" className="label text-xs uppercase tracking-[0.3em] transition-colors hover:text-(--accent)">
-            <ArrowLeft /> Daria Borisiak
-        </Link>
-    );
 }
