@@ -60,6 +60,10 @@ export function Contours({
     useEffect(() => {
         const canvas = ref.current!;
         const host = canvas.parentElement!;
+        // Chrome refuses WebGL when its GPU is blocklisted, crashed or switched off: then the word keeps its still
+        // image. Asking for the context here, not inside Three, avoids Three's throw, which took the whole page down.
+        const gl = canvas.getContext("webgl2", { alpha: true, antialias: false });
+        if (!gl) return;
         const css = getComputedStyle(canvas);
         const mask = document.createElement("canvas");
         const maskTexture = new THREE.CanvasTexture(mask);
@@ -78,7 +82,7 @@ export function Contours({
             uMask: { value: maskTexture },
         };
 
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        const renderer = new THREE.WebGLRenderer({ canvas, context: gl });
         const camera = new THREE.Camera();
         const geometry = new THREE.PlaneGeometry(2, 2);
         const material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms });
@@ -91,8 +95,14 @@ export function Contours({
             letters = lettersNow();
             drawLetters(mask, canvas, renderer.getPixelRatio(), still);
             maskTexture.needsUpdate = true;
-            host.dataset.shader = "on";
+            if (!gl.isContextLost()) host.dataset.shader = "on";
         };
+
+        // A GPU crash drops the context: show the still until the browser hands it back (Three rebuilds its state first).
+        const onLost = () => delete host.dataset.shader;
+        const onRestored = () => resize();
+        canvas.addEventListener("webglcontextlost", onLost);
+        canvas.addEventListener("webglcontextrestored", onRestored);
 
         let pointer: { x: number; y: number } | null = null;
         const onMove = (e: PointerEvent) => {
@@ -147,6 +157,8 @@ export function Contours({
 
         return () => {
             renderer.setAnimationLoop(null);
+            canvas.removeEventListener("webglcontextlost", onLost);
+            canvas.removeEventListener("webglcontextrestored", onRestored);
             resizer.disconnect();
             watcher.disconnect();
             window.removeEventListener("pointermove", onMove);

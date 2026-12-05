@@ -11,18 +11,17 @@ const getStartedOnDesktop = () => (startedOnDesktop ??= matchMedia("(min-width: 
 const getServerSnapshot = () => null;
 const subscribe = () => () => {};
 
-// The server doesn't know the width, so until hydration only CSS can pick the still for phones.
-const stillOnSmallScreens =
-    "max-lg:bg-[url(/contours-still.avif)] max-lg:bg-[length:800px_300px] max-lg:bg-center max-lg:bg-clip-text max-lg:text-transparent";
+// The still image is the fill on every screen: phones keep it, and on desktop it shows until the shader draws
+// (data-shader="on"), or for good when the browser has no WebGL. fillLetters copies it onto split letters, hence `**:`.
 const still = "bg-[url(/contours-still.avif)] bg-[length:800px_300px] bg-center bg-clip-text text-transparent";
+const stillOffUnderShader = "group-data-[shader=on]/word:bg-none group-data-[shader=on]/word:**:bg-none!";
 
 export function ShaderWord({ className, children }: { className: string; children: string }) {
     const isDesktop = useSyncExternalStore(subscribe, getStartedOnDesktop, getServerSnapshot);
-    const fill = isDesktop === null ? stillOnSmallScreens : isDesktop ? "" : still;
 
     return (
         <span className="group/word relative inline-block">
-            <span data-word className={`${className} ${fill} group-data-[shader=on]/word:text-transparent`}>
+            <span data-word className={`${className} ${still} ${stillOffUnderShader}`}>
                 {children}
                 <span data-baseline className="inline-block w-0 h-0 align-baseline" />
             </span>
