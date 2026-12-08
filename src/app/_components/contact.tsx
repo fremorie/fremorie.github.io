@@ -80,10 +80,10 @@ export function Contact() {
       </p>
 
       <a
-        href="mailto:daria.borisiak@gmail.com"
+        href="mailto:hello@dariaborisiak.com"
         className="email fade relative text-[min(calc(4*var(--vh)),5vw)] transition-colors duration-500 hover:text-(--accent)"
       >
-        daria.borisiak@gmail.com
+        hello@dariaborisiak.com
         <Underline className="absolute -bottom-[0.25em] left-0 w-full" />
       </a>
 
